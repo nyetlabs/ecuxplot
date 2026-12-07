@@ -71,6 +71,7 @@ Test files for various logger formats:
 - `me7l-2.csv` - ME7-Logger format variant 2
 - `me7l-semicolons.csv` - ME7-Logger format with semicolon separators
 - `me7l.csv` - ME7-Logger format
+- `me7logger-typical.csv` - me7-logger format (truncated typical log)
 - `obdlink.csv` - OBDLink/OBD-II scan tool format
 - `simostools.csv` - SimosTools Android app format
 - `swcomm.csv` - SWComm ECUTools format

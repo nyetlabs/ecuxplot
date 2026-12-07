@@ -651,6 +651,36 @@
         <sanity_check row="0" col="0">0.29</sanity_check>
     </test_case>
 
+    <test_case file="me7logger-typical.csv">
+        <expected_type>ME7LOGGER</expected_type>
+        <expected_ids>
+            <id index="1">RPM</id>
+            <id index="28">ME7L ps_w</id>
+            <id index="54">IgnitionRetardCyl1</id>
+            <id index="55">IgnitionRetardCyl5</id>
+            <id index="56">IgnitionRetardCyl3</id>
+            <id index="57">IgnitionRetardCyl2</id>
+            <id index="58">IgnitionRetardCyl6</id>
+            <id index="59">IgnitionRetardCyl4</id>
+        </expected_ids>
+        <expected_id_origs>
+            <id_orig index="1">nmot_w</id_orig>
+            <id_orig index="28">ps_w</id_orig>
+            <id_orig index="54">dwkrz_0</id_orig>
+            <id_orig index="55">dwkrz_1</id_orig>
+            <id_orig index="56">dwkrz_2</id_orig>
+            <id_orig index="57">dwkrz_3</id_orig>
+            <id_orig index="58">dwkrz_4</id_orig>
+            <id_orig index="59">dwkrz_5</id_orig>
+        </expected_id_origs>
+        <expected_filter_columns>
+            <category name="pedal">4</category>
+            <category name="throttle">5</category>
+            <category name="gear">6</category>
+        </expected_filter_columns>
+        <sanity_check row="0" col="0">0.075</sanity_check>
+    </test_case>
+
     <!-- ME7L Logger Test Expectations -->
     <test_case file="me7l.csv">
         <expected_type>ME7LOGGER</expected_type>
