@@ -9,16 +9,9 @@
     <path id="classpath">
 	<fileset dir="lib" includes="${ECUXPLOT_JARS} ${COMMON_JARS}"/>
     </path>
-    <path id="common-jars">
-	<fileset dir="lib" includes="${COMMON_JARS}"/>
-    </path>
 
     <manifestclasspath property="classpath.list" jarfile="${TARGET}.jar">
 	<classpath refid="classpath"/>
-    </manifestclasspath>
-
-    <manifestclasspath property="common-jars.list" jarfile="${TARGET}.jar">
-	<classpath refid="common-jars"/>
     </manifestclasspath>
 
     <target name="test" depends="compile">
@@ -123,7 +116,7 @@
 	    <targetfileset dir="." includes="${TARGET}.jar"/>
 	</dependset>
         <jar destfile="${TARGET}.jar">
-	    <fileset dir="build/classes" excludes="mapdump*.class"/>
+	    <fileset dir="build/classes"/>
 	    <fileset dir="src" includes="org/nyet/**/*-*.png"/>
 	    <fileset dir="src" includes="org/nyet/**/*.properties"/>
 	    <fileset dir="src" includes="org/nyet/**/*.xml"/>
@@ -135,21 +128,7 @@
         </jar>
     </target>
 
-    <target name="mapdump" depends="compile">
-	<dependset>
-	    <srcfileset dir="." includes="${ant.file}"/>
-	    <targetfileset dir="." includes="mapdump.jar"/>
-	</dependset>
-        <jar destfile="mapdump.jar">
-	    <fileset dir="build/classes" includes="mapdump*.class" />
-            <manifest>
-                <attribute name="Main-Class" value="mapdump"/>
-                <attribute name="Class-Path" value="${TARGET}.jar ${common-jars.list}"/>
-            </manifest>
-        </jar>
-    </target>
-
-    <target name="all" depends="ecuxplot,mapdump"/>
+    <target name="all" depends="ecuxplot"/>
 
     <target name="run" depends="compile">
         <java jar="${TARGET}.jar" fork="true">

@@ -164,7 +164,6 @@ check_jpackage() {
     if [ -d "$app_dir" ]; then
         local main_jar="$app_dir/ECUxPlot.jar"
         check_file "$main_jar" "Main JAR"
-        check_file "$app_dir/mapdump.jar" "mapdump JAR"
         check_file "$app_dir/ECUxPlot.cfg" "ECUxPlot.cfg"
 
         local jar_count=$(find "$app_dir/lib" -name "*.jar" 2>/dev/null | wc -l)

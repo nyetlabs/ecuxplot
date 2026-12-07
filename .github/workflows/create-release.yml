@@ -63,7 +63,6 @@ jobs:
             echo "linux-windows-builds/build/*.exe"
             echo "linux-windows-builds/ECUxPlot-setup.exe"
             echo "linux-windows-builds/ECUxPlot.jar"
-            echo "linux-windows-builds/mapdump.jar"
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 

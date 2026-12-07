@@ -262,6 +262,10 @@ ECUxPlot is free and open source. If you find it useful, contributions are appre
 - 📝 **Improve documentation**
 - 🔗 **Spread the word** to others who might benefit from ECUxPlot
 
+## mapdump
+
+mapdump is deprecated and has been removed. Use [me7-logger](https://github.com/nyetlabs/me7-logger) (`me7info`) to locate ME7 maps and write TunerPro XDF and ME7Logger `.ecu` files.
+
 ## Installation
 
 For detailed installation instructions, see [INSTALL.md](INSTALL.md).

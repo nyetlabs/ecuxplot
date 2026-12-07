@@ -25,7 +25,7 @@ install-launch4j:
 	sudo mv /tmp/launch4j /usr/local
 
 
-EXES:=build/CYGWIN_NT/ECUxPlot.exe build/CYGWIN_NT/mapdump.exe
+EXE:=build/CYGWIN_NT/ECUxPlot.exe
 
 WIN_INSTALLER:=build/$(ASSET_FILENAME)-setup.exe
 
@@ -39,20 +39,15 @@ build/CYGWIN_NT/ECUxPlot.exe: ECUxPlot.jar build/ECUxPlot.xml
 	cp -f ECUxPlot.jar build/
 	$(LAUNCH4J) build/ECUxPlot.xml
 
-build/CYGWIN_NT/mapdump.exe: mapdump.jar build/mapdump.xml
-	@mkdir -p build/CYGWIN_NT
-	cp -f mapdump.jar build/
-	$(LAUNCH4J) build/mapdump.xml
-
-.PHONY: exes
-exes: $(EXES)
+.PHONY: exe
+exe: $(EXE)
 
 # delay evaluation of JDK_VER
 JRE_DIR=$(shell ls -d1 runtime/CYGWIN_NT/jdk-* | sort -r | head -1)
 
 # Requires windows runtime
 # ASSET_VER is the target filename (should match WIN_INSTALLER)
-$(WIN_INSTALLER): $(EXES) $(INSTALL_FILES) ECUxPlot.sh scripts/ECUxPlot.nsi runtime/CYGWIN_NT/java-$(JAVA_TARGET_VER).stamp
+$(WIN_INSTALLER): $(EXE) $(INSTALL_FILES) ECUxPlot.sh scripts/ECUxPlot.nsi runtime/CYGWIN_NT/java-$(JAVA_TARGET_VER).stamp
 	@echo Building $(WIN_INSTALLER) with ASSET_VER=$(ASSET_VER)
 	@[ -x $(MAKENSIS) ] || (echo "Can't find NSIS!"; false)
 	@for jar in $(ECUXPLOT_JARS) $(COMMON_JARS); do \
@@ -68,7 +63,6 @@ $(WIN_INSTALLER): $(EXES) $(INSTALL_FILES) ECUxPlot.sh scripts/ECUxPlot.nsi runt
 	    $(OPT_PRE)DJFREECHART_VER=$(JFREECHART_VER) \
 	    $(OPT_PRE)DJCOMMON_VER=$(JCOMMON_VER) \
 	    $(OPT_PRE)DOPENCSV_VER=$(OPENCSV_VER) \
-	    $(OPT_PRE)DCOMMONS_CLI_VER=$(COMMONS_CLI_VER) \
 	    $(OPT_PRE)DCOMMONS_LANG3_VER=$(COMMONS_LANG3_VER) \
 	    $(OPT_PRE)DSLF4J_API_VER=$(SLF4J_API_VER) \
 	    $(OPT_PRE)DLOGBACK_CLASSIC_VER=$(LOGBACK_CLASSIC_VER) \

@@ -45,7 +45,7 @@ make all         # Build everything for current platform
 | `archive` | Create compressed archive | All | `build/$(TARGET).tar.gz` |
 | `installers` | Build platform-appropriate installer | All | Auto-detects platform |
 | `dmg` | Create macOS DMG installer | macOS only | `build/$(TARGET).dmg` |
-| `exes` | Create Windows executables | Linux/Cygwin only | `build/CYGWIN_NT/*.exe` |
+| `exe` | Create the Windows executable | Linux/Cygwin only | `build/CYGWIN_NT/ECUxPlot.exe` |
 
 ## Output Files
 
@@ -58,7 +58,6 @@ make all         # Build everything for current platform
 
 - `ECUxPlot-$(VERSION)-setup.exe` - NSIS installer
 - `CYGWIN_NT/ECUxPlot.exe` - Main executable
-- `CYGWIN_NT/mapdump.exe` - Map dump utility
 
 ### Cross-Platform
 
@@ -167,7 +166,6 @@ GitHub Actions Artifacts (30-day retention):
     │   ├── ECUxPlot-*.tar.gz
     │   └── ECUxPlot-*-setup.exe
     ├── ECUxPlot.jar
-    ├── mapdump.jar
     └── ECUxPlot-setup.exe
 ```
 
@@ -188,7 +186,6 @@ GitHub Actions Artifacts (90-day retention):
     │   ├── ECUxPlot-*.tar.gz       # Versioned Linux archive
     │   └── ECUxPlot-*-setup.exe    # Versioned Windows installer
     ├── ECUxPlot.jar                # Simple JAR file
-    ├── mapdump.jar                 # Map dump utility
     └── ECUxPlot-setup.exe          # Simple Windows installer (root level)
 
 GitHub Release (tagged version):
@@ -210,8 +207,7 @@ build/
 │   ├── *.zip                    # ZIP archives
 │   └── *.dmg                    # DMG installers
 ├── CYGWIN_NT/                   # Windows builds
-│   ├── ECUxPlot.exe             # Main executable
-│   └── mapdump.exe              # Map dump utility
+│   └── ECUxPlot.exe             # Main executable
 ├── *.tar.gz                     # Cross-platform archives
 └── *.jar                        # JAR files
 ```
@@ -234,7 +230,7 @@ make dmg                  # Create DMG only
 make archive             # Create tar.gz archive
 
 # On Linux
-make exes                # Create Windows executables
+make exe                 # Create the Windows executable
 make installers          # Create Windows installers
 ```
 

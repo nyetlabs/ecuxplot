@@ -10,7 +10,6 @@
 /runtime
 /ECUxPlot*.jar
 /ECUxPlot*.tar.gz
-/mapdump.jar
 /data/*.csv
 /data/*.xdf
 /data/*.zip

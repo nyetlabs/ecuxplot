@@ -11,7 +11,7 @@ on:
       build-target:
         required: true
         type: string
-        description: 'Make target to run (all, exes, dmg, installers)'
+        description: 'Make target to run (all, exe, dmg, installers)'
       artifact-paths:
         required: false
         type: string

@@ -40,7 +40,6 @@ jobs:
         build/*-setup.exe
         build/ECUxPlot-*.jar
         ECUxPlot.jar
-        mapdump.jar
         ECUxPlot-setup.exe
       use-cache: ${{ inputs.use-cache }}
     secrets: inherit

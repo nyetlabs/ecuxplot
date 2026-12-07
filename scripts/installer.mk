@@ -9,17 +9,17 @@ PROFILES:= $(addprefix profiles/,B5S4/fueling.xml B5S4/constants.xml B8S4/consta
 # base installer (arch independent tar file only)
 ARCHIVE:=build/$(ASSET_FILENAME).tar.gz
 INSTALL_DIR:=/usr/local/ecuxplot
-INSTALL_FILES:= $(TARGET).jar mapdump.jar \
+INSTALL_FILES:= $(TARGET).jar \
 		$(subst :, ,$(JARS)) README.md \
 		gpl-3.0.txt flanagan-license.txt
 
 .PHONY: archive install tag
-archive $(ARCHIVE): all $(INSTALL_FILES) $(PROFILES) ECUxPlot.sh mapdump.sh build/version.txt Makefile
+archive $(ARCHIVE): all $(INSTALL_FILES) $(PROFILES) ECUxPlot.sh build/version.txt Makefile
 	@rm -f $@
 	@rm -rf build/ECUxPlot
 	mkdir -p build/ECUxPlot
 	$(RSYNC) --del -aR $(INSTALL_FILES) $(PROFILES) build/ECUxPlot
-	install -m 755 ECUxPlot.sh mapdump.sh build/version.txt build/ECUxPlot
+	install -m 755 ECUxPlot.sh build/version.txt build/ECUxPlot
 	tar -C build -czf $(ARCHIVE) ECUxPlot
 
 install: $(ARCHIVE)

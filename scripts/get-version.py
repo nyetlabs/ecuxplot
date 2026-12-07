@@ -107,7 +107,7 @@ def get_jar_version(jar_name):
     latest_jar = max(jars, key=os.path.getmtime)
     basename = os.path.basename(latest_jar)
 
-    # Extract version from filename like "jcommon-1.0.23.jar" or "commons-cli-1.5.0.jar"
+    # Extract version from filename like "jcommon-1.0.23.jar" or "commons-lang3-3.12.0.jar"
     parts = basename.replace('.jar', '').split('-')
     if len(parts) >= 2:
         return parts[-1]  # Return the last part (the version)
@@ -124,7 +124,7 @@ def main():
 
     # Get JAR versions
     jar_names = [
-        "jcommon", "jfreechart", "opencsv", "commons-cli",
+        "jcommon", "jfreechart", "opencsv",
         "commons-lang3", "slf4j-api",
         "logback-classic", "logback-core",
         "flatlaf"
