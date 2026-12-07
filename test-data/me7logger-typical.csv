@@ -1,0 +1,23 @@
+###################################################################################
+Logfile created by me7logger (ME7-Logger compatible)
+
+Used EcuDefinition file: ecus/image.ecu
+
+ECU identification requested:
+HWNumber    = 0261207143
+SWNumber    = 1037360857
+PartNumber  = 8D0907551M
+SWVersion   = 0002
+EngineId    = 2.7l V6/5VT
+
+Logging with:    20 samples/second
+Used speed is:   56000 baud
+Used mode is:    HM0-fast
+Log started at:  07.12.2026 12:36:33.116
+
+TimeStamp, nmot_w, rl_w, rl, wped_w, wdkba, gangi, mshfm_w, msdk_w, uhfm_w, tanslin, tmotlin, te_w, te2_w, ti_b1, ti_b2, lamsbg_w, lamfa_w, lamfaw_w, lambts_w, fr_w, frm_w, fr2_w, frm2_w, frxt, frxta_w, plsol_w, pvdkds_w, ps_w, pu_w, rlsol_w, rlmax_w, rlmx_w, rlroh_w, ldtvm, ldtvr_w, lditv_w, ldptv, ldrdtv, ldimx_w, ldimn_w, ldimxak_w, ldimxr_w, ldrlts_w, fldrrx_w, B_ldsua, zwout, zwist, zwsol, zwopt, zwbas, zwgru, wkrdy, wkrm, dwkrz_0, dwkrz_1, dwkrz_2, dwkrz_3, dwkrz_4, dwkrz_5, dzwb, dzws, zaldy, etazwbm, etazws, mifa_w, mdverl_w, miasrl_w, mibas_w, milsol_w, mimax_w, misol_w, misolv_w, misopl1_w, miszul_w, mizsolv_w, dmaufr_w, dmar_w, dmzms_w, miistoar_w, nmod_w, psmx_w, perffilt_w, tabgm_w, tats_w, tats2_w, usvk, usvk2, B_ar
+sec.ms, rpm, %, %, % PED, % DK, gear, g/s, g/s, V, °C, °C, ms, ms, ms, ms, -, -, -, -, -, -, -, -, -, -, mbar, mbar, mbar, mbar, %, %, %, %, %, %, %, %, %, %, %, %, %, %, -, , °KW, °KW, °KW, °KW, °KW, °KW, °KW, °KW, °KW, °KW, °KW, °KW, °KW, °KW, °KW, °KW, °KW, %, %, %, %, %, , %, %, %, %, %, %, %, , %, , %, , mbar, %, °C, °C, °C, V, V, 
+"TIME","RPM","EngineLoad","EngineLoad_8","AccelPedalPosition","ThrottlePlateAngle","Gear","MassAirFlow","MassAirFlowAtThrottlePlate","MAFSensorVoltage","IntakeAirTemperature","CoolantTemperature","EffInjectionTime","EffInjectionTimeBank2","FuelInjectorOnTime","FuelInjectorOnTimeBank2","AirFuelRatioDesired","TargetAFRDriverRequest","","LambdaPartProtection","LambdaControl","LambdaControlAvg","LambdaControlBank2","LambdaControlAvgBank2","LoadCorrectFactorCoolantTemp","LoadCorrectFactorIntakeTemp","BoostPressureDesired","BoostPressureActual","ME7L ps_w","BaroPressure","EngineLoadRequested","EngineLoadCorrected","EngineLoadSpecified","","WastegateDutyCycle","WastegateDutyCycleBeforeLin","BoostPID-I-Result","BoostPID-P-Result","BoostPID-D-Result","BoostPID-I-Max","BoostPID-I-Min","ChargeLimitPID-I","","ChargeLimitTurboProtection","","","IgnitionTimingAngleOverall","IgnitionTimingAngle","","","","","","AvgIgnitionRetardKnockControl","IgnitionRetardCyl1","IgnitionRetardCyl5","IgnitionRetardCyl3","IgnitionRetardCyl2","IgnitionRetardCyl6","IgnitionRetardCyl4","","","","EtaIgnitionAngleAvg","","TorqueDesired","EngineLossTorque","RequestedTorqueTractionControl","","","TorqueLimit","","TorqueBeforeLimitation","","TorqueForTimingInterventionLimit","TorqueForTimingIntervention","","","","","","","CPU-Load","EGTModelBeforeCat","EGTSensor","EGTSensorBank2","O2SVoltageSensor1","O2SVoltageSensor1Bank2",""
+0.075, 0, 99.984375, 99.75, 0, 99.999999, 0, 0, 0, 0, -43.5, -44.25, 0, 0, 0, 0, 0.99999998, 0.99999998, 0.99999998, 0.99999998, 1, 1, 1, 1, 1, 1, 1290.7422, 1290.7422, 980.11719, 979.72656, 101.39062, 109.54688, 109.54688, 0, 0, 0, 0, 0, 0, 16.45, 0, 0, 6.45, 244.19531, 1, 0, 0, 0, 0, 14.25, 0, -1.5, -0, -0, 0, 0, 0, 0, 0, 0, -0, -0, 0, 100, 0, 37.109375, 21.765137, 99.998474, 37.565613, 37.109375, 39.482117, 37.109375, 37.109375, 37.109375, 99.21875, 99.21875, 0, 0, 0, 37.109375, 0, 1290.7422, 59.825, 50, 1035, 1035, 0.45196125, 0.45196125, 0
+0.148, 0, 99.984375, 99.75, 0, 99.999999, 0, 0, 0, 0, -43.5, -44.25, 0, 0, 0, 0, 0.99999998, 0.99999998, 0.99999998, 0.99999998, 1, 1, 1, 1, 1, 1, 1290.7422, 1290.7422, 980.11719, 979.72656, 101.39062, 109.54688, 109.54688, 0, 0, 0, 0, 0, 0, 16.45, 0, 0, 6.45, 244.19531, 1, 0, 0, 0, 0, 14.25, 0, -1.5, -0, -0, 0, 0, 0, 0, 0, 0, -0, -0, 0, 100, 0, 37.109375, 21.765137, 99.998474, 37.565613, 37.109375, 39.482117, 37.109375, 37.109375, 37.109375, 99.21875, 99.21875, 0, 0, 0, 37.109375, 0, 1290.7422, 60.025, 50, 1035, 1035, 0.45196125, 0.45196125, 0
+0.224, 0, 99.984375, 99.75, 0, 99.999999, 0, 0, 0, 0, -43.5, -44.25, 0, 0, 0, 0, 0.99999998, 0.99999998, 0.99999998, 0.99999998, 1, 1, 1, 1, 1, 1, 1290.7422, 1290.7422, 980.11719, 979.72656, 101.39062, 109.54688, 109.54688, 0, 0, 0, 0, 0, 0, 16.45, 0, 0, 6.45, 244.19531, 1, 0, 0, 0, 0, 14.25, 0, -1.5, -0, -0, 0, 0, 0, 0, 0, 0, -0, -0, 0, 100, 0, 37.109375, 21.765137, 99.998474, 37.565613, 37.109375, 39.482117, 37.109375, 37.109375, 37.109375, 99.21875, 99.21875, 0, 0, 0, 37.109375, 0, 1290.7422, 60.3, 50, 1035, 1035, 0.45196125, 0.45196125, 0

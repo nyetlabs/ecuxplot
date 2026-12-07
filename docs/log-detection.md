@@ -286,7 +286,7 @@ Aliases map logger-specific field names to standardized canonical names. The sys
 
 1. **ME7_ALIASES** - Fast O(1) hash map lookup for ME7L variable names (201 aliases)
    - Exact string matches only
-   - Example: `"dwkrz_0"` → `"IgnitionRetardCyl$1"` (note: `$1` is literal, not a placeholder)
+   - Example: `"dwkrz_0"` → `"IgnitionRetardCyl1"`
 2. **Logger-Specific Aliases** - Regex patterns specific to detected logger type
 3. **DEFAULT Aliases** - Common aliases applied to all loggers
 

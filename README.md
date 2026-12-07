@@ -224,7 +224,7 @@ Saved vehicle profiles and application settings (window size, last files, consta
 ECUxPlot automatically detects and parses the following automotive ECU logging formats:
 
 - **VCDS** - [Ross-Tech VAG-COM Diagnostic System](https://www.ross-tech.com/)
-- **ME7-Logger** - [ME7Logger](http://nefariousmotorsports.com/forum/index.php/topic,837.0title,.html)
+- **ME7-Logger** - [me7-logger](https://github.com/nyetlabs/me7-logger). The Windows ME7Logger.exe is deprecated. ECUxPlot still reads logs from both.
 - **OBDLINK** - [OBDLink/OBD-II scan tools](https://www.obdlink.com/) (OBD-II PID data from scan tools)
 - **SWComm/ECUTools** - [SWComm ECUTools](https://www.ecutools.com/)
 - **JB4** - [Burger Motorsports JB4](https://burgertuning.com/)
