@@ -105,13 +105,6 @@ public class FileLoadingProgressDialog extends JDialog implements ProgressCallba
     }
 
     /**
-     * Mark loading as complete and automatically close the dialog.
-     */
-    public void setComplete() {
-        SwingUtilities.invokeLater(() -> dispose());
-    }
-
-    /**
      * Implementation of ProgressCallback interface.
      * Called by Dataset during file loading to report progress.
      */

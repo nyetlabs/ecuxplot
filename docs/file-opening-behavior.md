@@ -5,6 +5,14 @@
 ### Scenario A: OS launches ECUxPlot with CSV file (command-line)
 **Required Behavior:** REPLACE
 
+### Missing paths
+
+Command-line arguments and last-session auto-load report paths that are not existing files:
+
+- The Loading Files dialog is shown only when at least one path is an existing file.
+- Each missing path gets a File not found dialog after that loading dialog has closed.
+- When every path is missing, the Loading Files dialog is not shown.
+
 ### Scenario B: OS "Open with" behavior via Desktop handler
 
 The Desktop handler (`openFiles()`) is called when files are opened using "Open with" from the OS.

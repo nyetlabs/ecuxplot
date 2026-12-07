@@ -405,26 +405,38 @@ public class ECUxPlot extends ApplicationFrame implements SubActionListener, Fil
      * @param progressDialog optional progress dialog to update (null if not needed)
      */
     public void loadFiles(ArrayList<String> files, FileLoadingProgressDialog progressDialog) {
-        if (progressDialog == null && !this.options.nogui) {
-            WaitCursor.startWaitCursor(this);
+        final ArrayList<File> existing = new ArrayList<File>();
+        final ArrayList<File> missing = new ArrayList<File>();
+        for (final String s : files) {
+            if (s == null || s.length() == 0) continue;
+            final File file = new File(s);
+            if (file.isFile()) existing.add(file);
+            else missing.add(file);
         }
 
-        // Filter out empty file names
-        ArrayList<String> validFiles = new ArrayList<String>();
-        for(final String s : files) {
-            if(s.length()>0) {
-                validFiles.add(s);
-            }
+        // Nothing to load. Do not leave a loading dialog up over the error.
+        if (existing.isEmpty()) {
+            if (progressDialog != null) progressDialog.dispose();
+            fileDatasetsChanged();
+            showMissingFiles(missing);
+            if (!this.options.nogui) setMyVisible(true);
+            return;
+        }
+
+        if (progressDialog != null) {
+            progressDialog.setTotalFiles(existing.size());
+        } else if (!this.options.nogui) {
+            WaitCursor.startWaitCursor(this);
         }
 
         final boolean markAsFromPrefs = this.filesAutoLoadedFromPrefs;
         final FileLoadingProgressDialog dialogRef = progressDialog;
 
         Runnable loadFilesTask = () -> {
-            for(int i = 0; i < validFiles.size(); i++) {
+            for (int i = 0; i < existing.size(); i++) {
                 final int fileIndex = i + 1;
-                File file = new File(validFiles.get(i));
-                org.nyet.logfile.ProgressCallback callback;
+                final File file = existing.get(i);
+                final org.nyet.logfile.ProgressCallback callback;
                 if (dialogRef != null) {
                     SwingUtilities.invokeLater(() -> dialogRef.setCurrentFile(fileIndex, file.getName()));
                     callback = dialogRef;
@@ -439,6 +451,7 @@ public class ECUxPlot extends ApplicationFrame implements SubActionListener, Fil
         // In --no-gui mode, run synchronously; otherwise use SwingWorker
         if (this.options.nogui) {
             loadFilesTask.run();
+            showMissingFiles(missing);
         } else {
             SwingWorker<Void, Void> worker = new SwingWorker<Void, Void>() {
                 @Override
@@ -455,11 +468,9 @@ public class ECUxPlot extends ApplicationFrame implements SubActionListener, Fil
                         logger.error("Error loading files: {}", e.getMessage(), e);
                         MessageDialog.showMessageDialog(ECUxPlot.this, "Error loading files: " + e.getMessage(), "File Loading Error", JOptionPane.ERROR_MESSAGE);
                     } finally {
-                        if (dialogRef != null) {
-                            SwingUtilities.invokeLater(() -> dialogRef.setComplete());
-                        } else {
-                            WaitCursor.stopWaitCursor(ECUxPlot.this);
-                        }
+                        if (dialogRef != null) dialogRef.dispose();
+                        else WaitCursor.stopWaitCursor(ECUxPlot.this);
+                        showMissingFiles(missing);
                         setMyVisible(true);
                     }
                 }
@@ -530,15 +541,40 @@ public class ECUxPlot extends ApplicationFrame implements SubActionListener, Fil
         fileDatasetsChanged();
         WaitCursor.stopWaitCursor(this);
     }
-    private void _loadFile(File file, boolean replace) {
-        _loadFile(file, replace, false);
+    private boolean _loadFile(File file, boolean replace) {
+        return _loadFile(file, replace, false);
     }
 
-    private void _loadFile(File file, boolean replace, boolean loadedFromPrefs) {
-        _loadFile(file, replace, loadedFromPrefs, null);
+    private boolean _loadFile(File file, boolean replace, boolean loadedFromPrefs) {
+        return _loadFile(file, replace, loadedFromPrefs, null);
     }
 
-    private void _loadFile(File file, boolean replace, boolean loadedFromPrefs, org.nyet.logfile.ProgressCallback progressCallback) {
+    private static String fileNotFoundMessage(File file) {
+        return "File not found: " + file.getName() + "\n\nPlease check that the file exists and the path is correct.";
+    }
+
+    private void dismissLoadingDialog(org.nyet.logfile.ProgressCallback progressCallback) {
+        if (!(progressCallback instanceof FileLoadingProgressDialog)) return;
+        final FileLoadingProgressDialog dialog = (FileLoadingProgressDialog) progressCallback;
+        if (SwingUtilities.isEventDispatchThread()) {
+            dialog.dispose();
+            return;
+        }
+        try {
+            SwingUtilities.invokeAndWait(dialog::dispose);
+        } catch (final Exception e) {
+            logger.error("Error dismissing loading dialog: {}", e.getMessage(), e);
+        }
+    }
+
+    private void showMissingFiles(List<File> missing) {
+        for (final File file : missing) {
+            MessageDialog.showMessageDialog(this, fileNotFoundMessage(file),
+                "File Loading Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private boolean _loadFile(File file, boolean replace, boolean loadedFromPrefs, org.nyet.logfile.ProgressCallback progressCallback) {
         try {
             // replacing, nuke all the currently loaded datasets
             if(replace) this.nuke();
@@ -561,80 +597,39 @@ public class ECUxPlot extends ApplicationFrame implements SubActionListener, Fil
 
             this.fileDatasets.put(file.getName(), data);
             this.files.add(file.getAbsolutePath());
+            return true;
         } catch (final Exception e) {
             // Provide user-friendly error messages instead of raw stack traces
-            String errorMessage;
+            final String errorMessage;
             if (e instanceof FileNotFoundException) {
-                errorMessage = "File not found: " + file.getName() + "\n\nPlease check that the file exists and the path is correct.";
+                dismissLoadingDialog(progressCallback);
+                errorMessage = fileNotFoundMessage(file);
             } else if (e instanceof SecurityException) {
                 errorMessage = "Cannot read file: " + file.getName() + "\n\nPlease check file permissions.";
-            } else if (e instanceof IOException && e.getMessage().contains("empty")) {
+            } else if (e instanceof IOException && e.getMessage() != null && e.getMessage().contains("empty")) {
                 errorMessage = "File is empty: " + file.getName() + "\n\nPlease select a file with data.";
             } else {
                 errorMessage = "Error loading file: " + file.getName() + "\n\n" + e.getMessage();
             }
 
             MessageDialog.showMessageDialog(this, errorMessage, "File Loading Error", JOptionPane.ERROR_MESSAGE);
-            return;
+            return false;
         }
     }
 
     /**
-     * Load multiple files with error handling.
+     * Load files from the menu. Per-file errors are reported by _loadFile.
      * @param files array of files to load
-     * @param replace whether to replace existing datasets
+     * @param replace whether to replace existing datasets on the first file
      */
     private void loadFilesWithProgress(File[] files, boolean replace) {
-        if (files == null || files.length == 0) {
-            return;
-        }
-
-        int successCount = 0;
-        int errorCount = 0;
-        StringBuilder errorMessages = new StringBuilder();
-
+        if (files == null || files.length == 0) return;
+        boolean loaded = false;
         for (int i = 0; i < files.length; i++) {
-            File file = files[i];
-
-            try {
-                // Load the file
-                _loadFile(file, replace && i == 0); // Only replace on first file
-                successCount++;
-
-            } catch (Exception e) {
-                errorCount++;
-                String errorMsg = String.format("Failed to load %s: %s",
-                    file.getName(), e.getMessage());
-                errorMessages.append(errorMsg).append("\n");
-                logger.error("Error loading file: {}", file.getAbsolutePath(), e);
-            }
+            if (_loadFile(files[i], replace && i == 0)) loaded = true;
         }
-
-        // Show summary message (only in GUI mode)
-        if (files.length > 1 && !this.options.nogui) {
-            String summary;
-            if (errorCount == 0) {
-                summary = String.format("Successfully loaded %d file(s)", successCount);
-                MessageDialog.showMessageDialog(this, summary, "File Loading Complete",
-                    JOptionPane.INFORMATION_MESSAGE);
-            } else if (successCount == 0) {
-                summary = String.format("Failed to load all %d file(s)", errorCount);
-                MessageDialog.showMessageDialog(this, summary + "\n\n" + errorMessages.toString(),
-                    "File Loading Failed", JOptionPane.ERROR_MESSAGE);
-            } else {
-                summary = String.format("Loaded %d of %d file(s) successfully", successCount, files.length);
-                MessageDialog.showMessageDialog(this, summary + "\n\nErrors:\n" + errorMessages.toString(),
-                    "File Loading Partial Success", JOptionPane.WARNING_MESSAGE);
-            }
-        } else if (this.options.nogui && errorCount > 0) {
-            // In no-gui mode, log errors instead of showing dialogs
-            logger.error("File loading errors: {}", errorMessages.toString());
-        }
-
-        // Update the display if any files were loaded successfully
-        if (successCount > 0) {
-            fileDatasetsChanged();
-        }
+        // replace nukes datasets before the load attempt, so refresh even when every file fails
+        if (loaded || replace) fileDatasetsChanged();
     }
 
     public void setMyVisible(boolean b) {
@@ -2258,21 +2253,18 @@ public class ECUxPlot extends ApplicationFrame implements SubActionListener, Fil
                     }
                 }
 
-                // Show progress dialog if loading files and GUI is enabled
+                // Show progress dialog only for files that exist. Missing paths are
+                // reported by loadFiles after this dialog is gone.
                 FileLoadingProgressDialog progressDialog = null;
                 if (!filesToLoad.isEmpty() && !o.nogui) {
-                    // Filter out empty file names for accurate count
-                    int validFileCount = 0;
+                    int existingFileCount = 0;
                     for (String file : filesToLoad) {
-                        if (file != null && file.length() > 0) {
-                            validFileCount++;
+                        if (file != null && file.length() > 0 && new File(file).isFile()) {
+                            existingFileCount++;
                         }
                     }
-
-                    if (validFileCount > 0) {
-                        // Show progress dialog before loading files
-                        // The dialog is modal but we're already on EDT, so it will show immediately
-                        progressDialog = FileLoadingProgressDialog.showDialog(plot, validFileCount);
+                    if (existingFileCount > 0) {
+                        progressDialog = FileLoadingProgressDialog.showDialog(plot, existingFileCount);
                     }
                 }
 
